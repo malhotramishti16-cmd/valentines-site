@@ -1,0 +1,127 @@
+		
+		<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Babe 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom right, #ffdde1, #ee9ca7);
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+h1 {
+    margin-top: 110px;
+    font-size: 30px;
+    color: white;
+    text-shadow: 2px 2px 10px #ff4d88;
+}
+
+p {
+    color: white;
+    font-size: 18px;
+}
+
+button {
+    font-size: 18px;
+    padding: 12px 25px;
+    margin: 15px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #ff4d88;
+    color: white;
+    box-shadow: 0 0 15px #ff99cc;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff4d88;
+}
+
+#songBtn {
+    background-color: white;
+    color: #ff4d88;
+    margin-top: 30px;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.8);
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine babe? 💖</h1>
+
+<p>— from lil miss 5 feet 💌</p>
+
+<button id="yesBtn" onclick="yesClicked()">Yes 💕</button>
+<button id="noBtn" onmouseover="moveButton()">No 😭</button>
+
+<br>
+<button id="songBtn" onclick="playSong()">Play our song 🎵</button>
+
+<script>
+function yesClicked() {
+    document.body.innerHTML = `
+    <h1 style="margin-top:150px;">
+    This is our place, we make the rules 💘<br><br>
+    You're my Lover forever babe 🥰<br><br>
+    — lil miss 5 feet 💗
+    </h1>
+    `;
+}
+
+function moveButton() {
+    var button = document.getElementById("noBtn");
+    button.style.position = "absolute";
+    button.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    button.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+
+function playSong() {
+    window.open("https://open.spotify.com/search/Lover%20Taylor%20Swift");
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => { heart.remove(); }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
+
+
